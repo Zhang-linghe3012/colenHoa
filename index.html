@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học để đạt aim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">🎯</div>
+      <div>
+        <p class="brand-eyebrow">Kỷ luật mỗi ngày • Bứt phá từng điểm</p>
+        <h1>Học để đạt <span class="accent">aim</span></h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="today-pill" id="todayPill"></div>
+      <button class="btn btn-ghost" id="notifyBtn" title="Bật thông báo nhắc học">Bật nhắc nhở</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero card">
+      <div class="hero-text">
+        <p class="tag">Trung tâm của bạn</p>
+        <h2>Mỗi ngày tiến một bước, mục tiêu sẽ đến.</h2>
+        <p class="hero-sub">Theo dõi nhiệm vụ hằng ngày và quản lý điểm số để chinh phục danh hiệu <strong>Học sinh xuất sắc</strong>.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num" id="statTasks">0/0</div>
+          <div class="stat-label">Nhiệm vụ hôm nay</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statAvg">--</div>
+          <div class="stat-label">TB chung</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statExcellent">0/6</div>
+          <div class="stat-label">Môn >= 9.0</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="tasks">
+        <span class="tab-icon">📋</span>
+        <span>Nhiệm vụ hôm nay</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="grades">
+        <span class="tab-icon">📊</span>
+        <span>Bảng điểm theo dõi</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: TASKS -->
+    <section class="tab-panel active" id="panel-tasks">
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <p class="tag">Vai trò 1</p>
+              <h3>Nhiệm vụ cần làm hôm nay</h3>
+              <p class="muted">Thêm việc cần làm, đánh dấu khi hoàn thành. Danh sách được lưu tự động cho ngày hôm nay.</p>
+            </div>
+          </div>
+
+          <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Nhập nhiệm vụ mới... (ví dụ: Làm bài tập Toán)" maxlength="120" />
+            <button class="btn btn-primary" id="addTaskBtn">Thêm</button>
+          </div>
+
+          <ul class="task-list" id="taskList"></ul>
+          <div class="task-footer">
+            <span id="taskCount" class="muted"></span>
+            <button class="btn btn-ghost btn-small" id="clearDoneBtn">Xóa việc đã xong</button>
+          </div>
+        </div>
+
+        <div class="card reminder-card">
+          <div class="card-head">
+            <div>
+              <p class="tag tag-warm">Nhắc nhở cố định</p>
+              <h3>2 việc không được bỏ</h3>
+              <p class="muted">Mỗi buổi tối trước <strong>23:00</strong> ứng dụng sẽ nhắc bạn hoàn thành.</p>
+            </div>
+          </div>
+
+          <div class="reminder-banner" id="reminderBanner">
+            <div class="reminder-banner-icon">⏰</div>
+            <div>
+              <div class="reminder-banner-title" id="reminderBannerTitle">Nhắc nhở buổi tối</div>
+              <div class="reminder-banner-text" id="reminderBannerText">Đừng quên học IELTS và học C++ trước 11h tối nay!</div>
+            </div>
+          </div>
+
+          <ul class="fixed-list">
+            <li class="fixed-item" id="fixed-ielts">
+              <div class="fixed-info">
+                <div class="fixed-name">Học IELTS</div>
+                <div class="fixed-note">Luyện kỹ năng nghe/nói/đọc/viết mỗi ngày</div>
+              </div>
+              <button class="done-btn" data-fixed="ielts">Đã hoàn thành</button>
+            </li>
+            <li class="fixed-item" id="fixed-cpp">
+              <div class="fixed-info">
+                <div class="fixed-name">Học C++</div>
+                <div class="fixed-note">Nắm chắc tư duy lập trình và thuật toán</div>
+              </div>
+              <button class="done-btn" data-fixed="cpp">Đã hoàn thành</button>
+            </li>
+          </ul>
+
+          <div class="reminder-settings">
+            <div class="reminder-settings-row">
+              <span class="muted">Trạng thái nhắc nhở</span>
+              <span class="status-pill" id="notifyStatus">Chưa bật</span>
+            </div>
+            <div class="reminder-actions">
+              <button class="btn btn-ghost btn-small" id="testReminderBtn">Thử nhắc ngay</button>
+            </div>
+            <p class="muted small">Mẹo: giữ trang này mở vào buổi tối hoặc bấm "Bật nhắc nhở" để nhận thông báo từ trình duyệt (khi được cấp quyền).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TAB 2: GRADES -->
+    <section class="tab-panel" id="panel-grades">
+      <div class="card">
+        <div class="card-head grades-head">
+          <div>
+            <p class="tag">Vai trò 2</p>
+            <h3>Bảng điểm theo dõi học tập</h3>
+            <p class="muted">Nhập điểm từng đợt kiểm tra. Điểm trung bình được tính tự động theo quy định.</p>
+          </div>
+          <button class="btn btn-ghost btn-small" id="resetGradesBtn">Đặt lại bảng điểm</button>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">Công thức tính điểm trung bình môn</div>
+          <div class="formula-text">
+            <span class="formula-chip">Đủ 4 cột TX</span> (TX1 + TX2 + TX3 + TX4 + GK×2 + CK×3) / 9
+            <span class="formula-sep">•</span>
+            <span class="formula-chip alt">Thiếu TX4</span> (TX1 + TX2 + TX3 + GK×2 + CK×3) / 8
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grades-table" id="gradesTable">
+            <thead>
+              <tr>
+                <th class="col-subject">Môn học</th>
+                <th>TX1</th>
+                <th>TX2</th>
+                <th>TX3</th>
+                <th>TX4</th>
+                <th>Giữa kì</th>
+                <th>Cuối kì</th>
+                <th class="col-avg">TB môn</th>
+                <th class="col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="gradesBody">
+              <!-- rows rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small table-note">* Để trống TX4 nếu môn không có cột thường xuyên thứ 4. Điểm hợp lệ từ 0 đến 10.</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="card summary-card">
+          <div class="card-head">
+            <div>
+              <p class="tag tag-gold">Mục tiêu</p>
+              <h3>Học sinh xuất sắc</h3>
+            </div>
+            <div class="trophy" id="trophy">🏆</div>
+          </div>
+
+          <div class="goal-conditions">
+            <div class="condition" id="cond-count">
+              <div class="condition-icon">◎</div>
+              <div class="condition-body">
+                <div class="condition-title">Có ít nhất 6 môn đạt TB >= 9.0</div>
+                <div class="condition-detail" id="cond-count-detail">Hiện có 0/6 môn đạt</div>
+              </div>
+              <div class="condition-status" id="cond-count-status">Chưa đạt</div>
+            </div>
+            <div class="condition" id="cond-avg">
+              <div class="condition-icon">◎</div>
+              <div class="condition-body">
+                <div class="condition-title">TB chung tất cả các môn >= 9.0</div>
+                <div class="condition-detail" id="cond-avg-detail">TB chung: --</div>
+              </div>
+              <div class="condition-status" id="cond-avg-status">Chưa đạt</div>
+            </div>
+          </div>
+
+          <div class="verdict" id="verdict">
+            <div class="verdict-label">Kết luận</div>
+            <div class="verdict-text" id="verdictText">Nhập điểm để xem kết quả.</div>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="card-head">
+            <div>
+              <p class="tag tag-blue">Phân tích</p>
+              <h3>Cần bao nhiêu để đạt aim?</h3>
+            </div>
+          </div>
+          <div class="analysis" id="analysis">
+            <p class="muted">Nhập điểm để nhận gợi ý cụ thể cho từng môn.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card note-card">
+        <p class="muted small"><strong>Lưu ý:</strong> Điểm được lưu tự động trên trình duyệt này (localStorage). Gợi ý "cần bao nhiêu" được tính dựa trên các cột bạn đã nhập, giả định các cột còn lại đạt điểm như nhau để đạt mục tiêu.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for your goals • <strong>Học để đạt aim</strong></p>
+    <p class="muted small">Dữ liệu của bạn được lưu cục bộ trên trình duyệt.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
